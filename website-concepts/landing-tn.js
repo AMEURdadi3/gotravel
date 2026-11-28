@@ -1,7 +1,7 @@
 // Tunisia (250 TND) version of landing55.js, built by build-country.cjs - edit the builder, not this file.
 // <div id="l55"></div><script src="https://cdn.jsdelivr.net/gh/AMEURdadi3/gotravel@<sha>/website-concepts/landing55.js"></script>
 (function(){
-  var host=document.getElementById("l55"); if(!host) return;
+  var host=document.getElementById("l55"); if(!host) return; var sec=host.closest(".shopify-section"),mn=sec&&sec.parentElement; if(mn&&mn.firstElementChild!==sec) mn.insertBefore(sec,mn.firstElementChild);
   // no floating Releasit "Buy with Cash on Delivery" bar on this page (user, 2026-11-28): the page's own buttons lead to the order form
   var hb=document.createElement("style");hb.textContent="#floatingBuyNowButton{display:none!important}";document.head.appendChild(hb);
   if(!document.querySelector("link[data-l55]")){var f=document.createElement("link");f.rel="stylesheet";f.setAttribute("data-l55","");f.href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@600;700&display=swap";document.head.appendChild(f);}

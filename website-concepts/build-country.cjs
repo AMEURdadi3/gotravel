@@ -49,6 +49,11 @@ for (const [code, col] of [["ma", 1], ["tn", 2]]) {
     s = s.split(from).join(to);
   }
   s = dropAgloBlock(s);
+  // In the new stores the section is added under "Product information" (the mobile editor cannot reorder it),
+  // so the page moves its own section to the top of <main>.
+  const HOST = 'var host=document.getElementById("l55"); if(!host) return;';
+  if (s.split(HOST).length !== 2) throw new Error(`${code}: host line not found`);
+  s = s.replace(HOST, HOST + ' var sec=host.closest(".shopify-section"),mn=sec&&sec.parentElement; if(mn&&mn.firstElementChild!==sec) mn.insertBefore(sec,mn.firstElementChild);');
   s = s.replace(/^\/\/ .*\n/, `// ${code === "ma" ? "Morocco (990 MAD)" : "Tunisia (250 TND)"} version of landing55.js, built by build-country.cjs - edit the builder, not this file.\n`);
   const out = path.join(__dirname, `landing-${code}.js`);
   fs.writeFileSync(out, s);
