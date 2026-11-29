@@ -48,7 +48,16 @@ for (const [code, col] of [["ma", 1], ["tn", 2]]) {
     if (found !== n) throw new Error(`${code}: expected ${n} of ${JSON.stringify(from)}, found ${found}`);
     s = s.split(from).join(to);
   }
-  s = dropAgloBlock(s);
+  // Keep the order-box (.aglo) part like the Algerian page: buttons scroll to the embedded Releasit form.
+  // Its price rewrite gets the local price; with no .aglo on the page the first handler (Releasit pop-up) is used.
+  const PRICE = code === "ma" ? ["⁦990⁩ درهم", "⁦990⁩"] : ["⁦250⁩ د.ت", "⁦250⁩"];
+  const RW = /t=t\.replace\(\/11\\s\?000\\s\*دج\/g,"[^"]*"\)\.replace\(\/11000\/g,"[^"]*"\);/;
+  if (!RW.test(s)) throw new Error(`${code}: aglo price rewrite not found`);
+  s = s.replace(RW, `t=t.replace(/11\\s?000\\s*دج/g,"${PRICE[0]}").replace(/11000/g,"${PRICE[1]}");`);
+  const REDIR = /if\(!o\)\{e\.preventDefault\(\);e\.stopImmediatePropagation\(\);location\.href="[^"]*"\+encodeURIComponent\("[^"]*"\);return;\}/;
+  if (!REDIR.test(s)) throw new Error(`${code}: aglo redirect not found`);
+  s = s.replace(REDIR, "if(!o){return;}");
+  void dropAgloBlock;
   // In the new stores the section is added under "Product information" (the mobile editor cannot reorder it),
   // so the page moves its own section to the top of <main>.
   const HOST = 'var host=document.getElementById("l55"); if(!host) return;';

@@ -19,4 +19,20 @@
   document.querySelectorAll(".l55-order").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var b=codButton();if(b){b.click();return;}var f=document.querySelector("form[action*=\"/cart/add\"]");if(f)f.scrollIntoView({behavior:"smooth",block:"center"});});});
 })();
 
+  // The template keeps the old inline order block (.aglo, holds the Releasit form): show the new offer there,
+  // and send every order button to it.
+  function fixOrderBlock(){
+    var o=document.querySelector(".aglo"); if(!o) return false;
+    var w=document.createTreeWalker(o,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){
+      var t=n.nodeValue;
+      t=t.replace(/11\s?000\s*دج/g,"⁦990⁩ درهم").replace(/11000/g,"⁦990⁩");
+      t=t.replace("برنامج تسيير وكالات السفر","⁦le système⁩ + مولّد الـ ⁦site web⁩");
+      if(t!==n.nodeValue) n.nodeValue=t;
+    }
+    return true;
+  }
+  if(!fixOrderBlock()){document.addEventListener("DOMContentLoaded",fixOrderBlock);}
+  setTimeout(fixOrderBlock,1500);
+  document.querySelectorAll(".l55-order").forEach(function(a){a.addEventListener("click",function(e){var o=document.querySelector(".aglo");if(!o){return;}if(o){e.preventDefault();e.stopImmediatePropagation();o.scrollIntoView({behavior:"smooth",block:"start"});[800,1600,2600].forEach(function(t){setTimeout(function(){if(Math.abs(o.getBoundingClientRect().top)>40)o.scrollIntoView({behavior:"smooth",block:"start"});},t);});}},true);});
 })();
